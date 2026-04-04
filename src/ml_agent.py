@@ -46,7 +46,7 @@ WORKFLOW:
 2. Read the sample submission file (e.g. sample_submission.csv or sample_submission_null.csv)
    and print its columns — your submission MUST have the exact same columns
 3. Explore train/test shapes, columns, target distribution (keep prints brief)
-4. Build a model and generate predictions for the test set
+4. Build a model and generate predictions for the test set. Try to achieve THE BEST possible score!
 5. Save ./submission.csv with ALL columns from the sample submission,
    only replacing the prediction column values (preserve Date, Comment, id, etc.)
 6. When done, reply with plain text (no tool call) saying you are finished
@@ -60,6 +60,7 @@ GUIDELINES:
 - If code raises an error, read the traceback carefully and fix it in the next call
 - Tool output is truncated at {max_output} chars; keep prints concise
 - CRITICAL: submission.csv must have the SAME columns as the sample submission file
+- Try to achieve THE BEST possible score!
 """.format(max_output=MAX_OUTPUT_CHARS)
 
 
