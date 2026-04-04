@@ -1,4 +1,23 @@
 import argparse
+import logging
+import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent.parent / ".env")
+
+logging.basicConfig(
+    level=logging.WARNING,
+    format="%(asctime)s %(levelname)-7s %(name)s | %(message)s",
+    datefmt="%H:%M:%S",
+    handlers=[logging.StreamHandler(sys.stdout)],
+)
+# Show high-level agent lifecycle events on stdout (separators, start/done, errors).
+# Verbose section content (REASONING, ACTION, OUTPUT) is DEBUG and goes to the
+# per-run trace file set up by MLAgent._setup_trace_log().
+logging.getLogger("ml_agent").setLevel(logging.INFO)
+logging.getLogger("agent").setLevel(logging.INFO)
+
 import uvicorn
 
 from a2a.server.apps import A2AStarletteApplication
@@ -24,22 +43,23 @@ def main():
     # See: https://a2a-protocol.org/latest/tutorials/python/3-agent-skills-and-card/
     
     skill = AgentSkill(
-        id="",
-        name="",
-        description="",
-        tags=[],
-        examples=[]
+        id="mle-bench-solver",
+        name="MLE-Bench Competition Solver",
+        description="Solves Kaggle ML competitions from the MLE-Bench benchmark. "
+                    "Receives competition data as a tar.gz archive and returns a submission.csv artifact.",
+        tags=["mle-bench", "kaggle", "machine-learning"],
+        examples=[],
     )
 
     agent_card = AgentCard(
-        name="",
-        description="",
+        name="MLE-Bench Purple Agent",
+        description="An A2A-compatible agent that solves Kaggle competitions from the MLE-Bench benchmark.",
         url=args.card_url or f"http://{args.host}:{args.port}/",
-        version='1.0.0',
-        default_input_modes=['text'],
-        default_output_modes=['text'],
+        version="1.0.0",
+        default_input_modes=["text"],
+        default_output_modes=["text"],
         capabilities=AgentCapabilities(streaming=True),
-        skills=[skill]
+        skills=[skill],
     )
 
     request_handler = DefaultRequestHandler(
