@@ -16,12 +16,15 @@
   },
 
   program: {
-    image: "ghcr.io/kulyaskin-mikhail/mle-bench-kmo-purple-agent:latest",
+    image: "ghcr.io/mihail-olegovich/mle-bench-kmo-purple-agent:latest",
     entrypoint: "uv run python src/server.py --host 0.0.0.0 --port 9010",
 
     env: {
       OPENROUTER_API_KEY: "${config.openrouter_api_key}",
-      OPENROUTER_MODEL: "${config.openrouter_model}",
+      OPENROUTER_MODEL: {
+        when: "config.openrouter_model",
+        value: "${config.openrouter_model}",
+      },
     },
 
     network: {
