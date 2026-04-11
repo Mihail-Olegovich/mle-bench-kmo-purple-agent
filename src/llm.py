@@ -22,6 +22,7 @@ class ChatOpenRouter(BaseChatModel):
     api_key: str
     base_url: str = "https://openrouter.ai/api/v1/chat/completions"
     include_reasoning: bool = True
+    reasoning: Optional[dict] = Field(default={"effort": "high"})
     temperature: Optional[float] = None
     max_tokens: Optional[int] = None
     extra_params: dict = Field(default_factory=dict)
@@ -86,6 +87,8 @@ class ChatOpenRouter(BaseChatModel):
             payload["temperature"] = self.temperature
         if self.max_tokens is not None:
             payload["max_tokens"] = self.max_tokens
+        if self.reasoning is not None:
+            payload["reasoning"] = self.reasoning
         if "tools" in kwargs:
             payload["tools"] = kwargs["tools"]
 
